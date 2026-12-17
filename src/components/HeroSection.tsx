@@ -101,8 +101,7 @@ export function HeroSection({
                 </noscript>
               </div>
 
-              <div className="border-t border-[#E2DDD3] bg-[#EFECE5]/60 px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#524E48]">
-                <span>Official Emblem · Nguni Shield Heritage</span>
+              <div className="border-t border-[#E2DDD3] bg-[#EFECE5]/60 px-6 py-4 flex items-center justify-end text-xs text-[#524E48]">
                 <span className="font-mono tabular-nums text-[#1A1918]">
                   NPO 311-619
                 </span>

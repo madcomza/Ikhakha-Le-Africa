@@ -32,6 +32,7 @@ export interface PartnerReason {
 }
 
 export const BRAND_LOGO_PATH = '/assets/aistudio/Ikhaka_Le_Africa_Vertical_Logo_7eca8941.png';
+export const HORIZONTAL_LOGO_PATH = '/assets/aistudio/Ikhaka_Le_Africa_Horizontal_Logo__TBG__263f5540.png';
 export const LAHABITAT_LOGO_PATH = '/assets/aistudio/Lahabitat_Foundation_Logo_1_4ceb1577.png';
 
 export const HERO_STATS: StatMetric[] = [

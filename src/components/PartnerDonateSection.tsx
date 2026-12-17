@@ -487,15 +487,15 @@ export function PartnerDonateSection({
                     </p>
                   )}
 
-                  <div className="pt-1 flex flex-wrap items-center justify-between gap-4">
+                  <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 sm:gap-4">
                     <button
                       type="submit"
-                      className="px-6 py-3 text-sm font-semibold text-white bg-[#0B6E43] hover:bg-[#085433] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6E43]"
+                      className="w-full sm:w-auto max-w-full px-6 py-3 text-sm font-semibold text-white bg-[#0B6E43] hover:bg-[#085433] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6E43]"
                     >
-                      Send Inquiry to {ORGANISATION_DETAILS.primaryEmail}
+                      Send Partnership Inquiry
                     </button>
-                    <span className="text-xs text-[#524E48]">
-                      Recipient: {ORGANISATION_DETAILS.primaryEmail}
+                    <span className="text-xs text-[#524E48] break-all sm:break-normal">
+                      Sent to {ORGANISATION_DETAILS.primaryEmail}
                     </span>
                   </div>
                 </form>

@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {Menu, X} from 'lucide-react';
+import {HORIZONTAL_LOGO_PATH} from '../data/content';
 
 interface NavbarProps {
   onPartnerClick: () => void;
@@ -61,7 +62,7 @@ export function Navbar({onPartnerClick}: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 bg-[#F8F7F4]/95 backdrop-blur-sm border-b border-[#E2DDD3]">
       <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+        {/* Zone 1: Horizontal Brand Logo */}
         <a
           href="#top"
           onClick={(e) => {
@@ -69,9 +70,15 @@ export function Navbar({onPartnerClick}: NavbarProps) {
             scrollToSection('#top');
             setActiveSection('');
           }}
-          className="font-serif text-xl font-semibold tracking-tight text-[#1A1918] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B6E43]"
+          aria-label="Ikhaka Le Africa — Home"
+          className="inline-flex items-center shrink-0 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B6E43]"
         >
-          Ikhaka Le Africa
+          <img
+            src={HORIZONTAL_LOGO_PATH}
+            alt="Ikhaka Le Africa — Community Safety"
+            referrerPolicy="no-referrer"
+            className="h-10 sm:h-11 w-auto object-contain"
+          />
         </a>
 
         {/* Zone 2: 5 concise single-line navigation links */}
