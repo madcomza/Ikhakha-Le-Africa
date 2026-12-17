@@ -1,0 +1,6 @@
+{
+  "name": "Ikhaka Le Africa — Lahabitat Foundation NPC",
+  "description": "Official website for Lahabitat Foundation NPC (t/a Ikhaka Le Africa, The Shield of Africa) — strengthening community safety, climate resilience, and disaster risk reduction in Gqeberha, South Africa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

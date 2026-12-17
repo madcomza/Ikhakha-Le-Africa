@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Official palette extracted from the Ikhaka Le Africa Shield Logo */
+  --color-canvas: #F8F7F4;
+  --color-surface: #FFFFFF;
+  --color-stone: #EFECE5;
+  --color-hairline: #E2DDD3;
+  --color-ink: #1A1918;
+  --color-ink-muted: #524E48;
+
+  /* Shield Forest Green & Dark Canopy */
+  --color-shield-green: #0B6E43;
+  --color-shield-green-dark: #0B3B27;
+  --color-shield-green-hover: #085433;
+
+  /* Knobkerrie Bronze & Shield Heritage Accents */
+  --color-shield-bronze: #A67C4E;
+  --color-shield-bronze-text: #7D5830;
+  --color-shield-gold: #E5A91B;
+  --color-shield-red: #C93B2F;
+  --color-shield-cobalt: #2A3B8F;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.gallery-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #A67C4E #EFECE5;
+}
+
+.gallery-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.gallery-scroll::-webkit-scrollbar-track {
+  background: #EFECE5;
+}
+
+.gallery-scroll::-webkit-scrollbar-thumb {
+  background: #A67C4E;
+}
+
+.gallery-scroll::-webkit-scrollbar-thumb:hover {
+  background: #0B6E43;
+}
+

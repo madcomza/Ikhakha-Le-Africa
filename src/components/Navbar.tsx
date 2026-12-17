@@ -1,0 +1,106 @@
+import {useState} from 'react';
+import {Menu, X} from 'lucide-react';
+
+interface NavbarProps {
+  onPartnerClick: () => void;
+}
+
+const NAV_LINKS = [
+  {label: 'About', href: '#about'},
+  {label: 'Programmes', href: '#programmes'},
+  {label: 'Impact', href: '#impact'},
+  {label: 'Gallery', href: '#gallery'},
+  {label: 'Contact', href: '#contact'},
+];
+
+export function Navbar({onPartnerClick}: NavbarProps) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleMobileNav = (href: string) => {
+    setMobileOpen(false);
+    const target = document.querySelector(href);
+    target?.scrollIntoView({behavior: 'smooth'});
+  };
+
+  return (
+    <header className="sticky top-0 z-40 bg-[#F8F7F4]/95 backdrop-blur-sm border-b border-[#E2DDD3]">
+      <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-line Brand Wordmark */}
+        <a
+          href="#top"
+          className="font-serif text-xl font-semibold tracking-tight text-[#1A1918] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B6E43]"
+        >
+          Ikhaka Le Africa
+        </a>
+
+        {/* Zone 2: 5 concise single-line navigation links */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#524E48]"
+        >
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:text-[#1A1918] hover:border-[#0B6E43] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B6E43]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Zone 3: Single primary action + mobile toggle */}
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={onPartnerClick}
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#0B6E43] hover:bg-[#085433] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6E43]"
+          >
+            Partner With Us
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-[#1A1918] border border-[#E2DDD3] bg-white hover:bg-[#EFECE5] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6E43]"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden bg-[#F8F7F4] border-b border-[#E2DDD3] px-6 py-4">
+          <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleMobileNav(item.href);
+                }}
+                className="py-3 text-base font-medium text-[#1A1918] border-b border-[#E2DDD3]/70 last:border-b-0"
+              >
+                {item.label}
+              </a>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onPartnerClick();
+              }}
+              className="mt-3 w-full py-3 px-5 text-sm font-semibold text-white bg-[#0B6E43] hover:bg-[#085433] transition-colors cursor-pointer"
+            >
+              Partner With Us
+            </button>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
