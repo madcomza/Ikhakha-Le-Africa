@@ -133,10 +133,20 @@ export function ContactFooter() {
               <div className="pt-2 border-t border-[#E2DDD3]/70">
                 <dt className="text-xs font-semibold uppercase tracking-wide text-[#524E48] flex items-center gap-1.5">
                   <Globe className="w-3.5 h-3.5 text-[#7D5830]" />
-                  <span>Website</span>
+                  <span>Website &amp; Facebook</span>
                 </dt>
-                <dd className="mt-0.5 font-medium text-[#1A1918]">
-                  {ORGANISATION_DETAILS.website}
+                <dd className="mt-1 flex flex-col gap-1">
+                  <span className="font-medium text-[#1A1918]">
+                    {ORGANISATION_DETAILS.website}
+                  </span>
+                  <a
+                    href={ORGANISATION_DETAILS.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[#0B6E43] hover:underline"
+                  >
+                    Ikhaka Le Africa on Facebook
+                  </a>
                 </dd>
               </div>
             </dl>

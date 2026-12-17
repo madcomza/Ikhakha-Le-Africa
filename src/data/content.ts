@@ -256,6 +256,7 @@ export const ORGANISATION_DETAILS = {
   primaryEmail: 'info@ikhakaleafrica.org.za',
   secondaryEmail: 'zukile@ikhakaleafrica.org.za',
   website: 'www.ikhakaleafrica.org.za',
+  facebookUrl: 'https://web.facebook.com/profile.php?id=61569868593120',
   physicalAddress:
     'Southern Place Complex, 317 Govan Mbeki Avenue, Gqeberha, 6001, Eastern Cape, South Africa',
   banking: {

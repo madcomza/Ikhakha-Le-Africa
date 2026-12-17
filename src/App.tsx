@@ -6,6 +6,7 @@
 import {useState} from 'react';
 import {AboutSection} from './components/AboutSection';
 import {ContactFooter} from './components/ContactFooter';
+import {FacebookFeedSection} from './components/FacebookFeedSection';
 import {FieldGallerySection} from './components/FieldGallerySection';
 import {HeroSection} from './components/HeroSection';
 import {ImpactSection} from './components/ImpactSection';
@@ -37,6 +38,7 @@ export default function App() {
         <ProgrammesSection />
         <ImpactSection />
         <FieldGallerySection />
+        <FacebookFeedSection />
         <PartnerDonateSection
           selectedFocus={supportFocus}
           onFocusChange={setSupportFocus}
