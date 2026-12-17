@@ -1,6 +1,7 @@
 import {useEffect, useState, type FormEvent} from 'react';
 import {Check, Copy, Mail, ShieldCheck} from 'lucide-react';
 import {ORGANISATION_DETAILS, PARTNER_REASONS} from '../data/content';
+import {SectionReveal} from './SectionReveal';
 import {ShieldGeometryBand} from './ShieldGeometryBand';
 
 export type SupportFocus =
@@ -59,25 +60,37 @@ export function PartnerDonateSection({
     `Tax Status: ${ORGANISATION_DETAILS.taxStatus}`,
   ].join('\n');
 
-  const buildMailtoHref = (briefText: string) =>
+  const sanitizeSingleLine = (value: string) =>
+    value.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+
+  const safeFocus: SupportFocus = FOCUS_OPTIONS.includes(focus)
+    ? focus
+    : FOCUS_OPTIONS[0];
+
+  const buildMailtoHref = (briefText: string, senderName: string) =>
     `mailto:${ORGANISATION_DETAILS.primaryEmail}?subject=${encodeURIComponent(
-      `[${focus}] Partnership & Support Inquiry — ${fullName.trim()}`,
+      `[${safeFocus}] Partnership & Support Inquiry — ${senderName}`,
     )}&body=${encodeURIComponent(briefText)}`;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setError(null);
 
-    if (!fullName.trim()) {
+    const cleanName = sanitizeSingleLine(fullName);
+    const cleanOrg = sanitizeSingleLine(organisation);
+    const cleanEmail = sanitizeSingleLine(email);
+    const cleanMessage = message.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+
+    if (!cleanName) {
       setError('Please enter your full name.');
       return;
     }
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email.trim())) {
+    if (!emailPattern.test(cleanEmail)) {
       setError('Please enter a valid email address.');
       return;
     }
-    if (!message.trim()) {
+    if (!cleanMessage) {
       setError('Please share a brief note about how you would like to partner or support.');
       return;
     }
@@ -85,29 +98,31 @@ export function PartnerDonateSection({
     const brief = [
       `To: ${ORGANISATION_DETAILS.primaryEmail}`,
       `Partnership / Support Inquiry — Ikhaka Le Africa`,
-      `Name: ${fullName.trim()}`,
-      `Organisation / Stakeholder Type: ${organisation.trim() || 'Individual Supporter'}`,
-      `Email: ${email.trim()}`,
-      `Focus Area: ${focus}`,
-      `Message: ${message.trim()}`,
+      `Name: ${cleanName}`,
+      `Organisation / Stakeholder Type: ${cleanOrg || 'Individual Supporter'}`,
+      `Email: ${cleanEmail}`,
+      `Focus Area: ${safeFocus}`,
+      `Message: ${cleanMessage}`,
     ].join('\n');
 
     setSubmittedBrief(brief);
 
     // Launch default email client addressed to info@ikhakaleafrica.org.za
     const link = document.createElement('a');
-    link.href = buildMailtoHref(brief);
+    link.href = buildMailtoHref(brief, cleanName);
     link.style.display = 'none';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
-  const mailtoHref = submittedBrief ? buildMailtoHref(submittedBrief) : '#';
+  const mailtoHref = submittedBrief
+    ? buildMailtoHref(submittedBrief, sanitizeSingleLine(fullName))
+    : '#';
 
   return (
     <section id="partner" className="bg-white py-16 lg:py-24 border-b border-[#E2DDD3]">
-      <div className="max-w-[1200px] mx-auto px-6">
+      <SectionReveal className="max-w-[1200px] mx-auto px-6">
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-[#E2DDD3]">
           <div className="lg:col-span-6">
@@ -369,6 +384,7 @@ export function PartnerDonateSection({
                         id="partner-name"
                         type="text"
                         required
+                        maxLength={120}
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Thabo Mokoena"
@@ -386,6 +402,7 @@ export function PartnerDonateSection({
                       <input
                         id="partner-org"
                         type="text"
+                        maxLength={120}
                         value={organisation}
                         onChange={(e) => setOrganisation(e.target.value)}
                         placeholder="e.g. Foundation, CSI, Municipal, Individual"
@@ -406,6 +423,7 @@ export function PartnerDonateSection({
                         id="partner-email"
                         type="email"
                         required
+                        maxLength={160}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@organisation.org"
@@ -425,8 +443,10 @@ export function PartnerDonateSection({
                         value={focus}
                         onChange={(e) => {
                           const next = e.target.value as SupportFocus;
-                          setFocus(next);
-                          onFocusChange(next);
+                          if (FOCUS_OPTIONS.includes(next)) {
+                            setFocus(next);
+                            onFocusChange(next);
+                          }
                         }}
                         className="mt-1.5 w-full px-3.5 py-2.5 text-sm bg-[#F8F7F4] border border-[#E2DDD3] text-[#1A1918] focus:bg-white focus:border-[#0B6E43] focus:outline-none"
                       >
@@ -450,6 +470,7 @@ export function PartnerDonateSection({
                       id="partner-message"
                       rows={4}
                       required
+                      maxLength={1500}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Share details on CSI alignment, patroller PPE or stipend sponsorship, household safety alarms, or disaster preparedness collaboration..."
@@ -482,7 +503,7 @@ export function PartnerDonateSection({
             </div>
           </div>
         </div>
-      </div>
+      </SectionReveal>
     </section>
   );
 }

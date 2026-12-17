@@ -4,12 +4,13 @@ import {
   LAHABITAT_LOGO_PATH,
   ORGANISATION_DETAILS,
 } from '../data/content';
+import {SectionReveal} from './SectionReveal';
 import {ShieldGeometryBand} from './ShieldGeometryBand';
 
 export function ContactFooter() {
   return (
     <footer id="contact" className="bg-[#EFECE5] text-[#1A1918]">
-      <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
+      <SectionReveal className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
         <div className="pb-8 border-b border-[#E2DDD3] flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
             <p className="text-xs font-semibold tracking-widest uppercase text-[#7D5830]">
@@ -162,7 +163,7 @@ export function ContactFooter() {
             </p>
           </div>
         </div>
-      </div>
+      </SectionReveal>
 
       {/* Quiet Institutional Bottom Bar */}
       <ShieldGeometryBand />
@@ -170,7 +171,19 @@ export function ContactFooter() {
         <div className="max-w-[1200px] mx-auto px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
           <span>
             &copy; {new Date().getFullYear()} {ORGANISATION_DETAILS.legalEntity}. All rights
-            reserved.
+            reserved.{' '}
+            <span aria-hidden="true" className="mx-1.5 text-white/40">
+              ·
+            </span>
+            Designed by{' '}
+            <a
+              href="https://madcom.co.za"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white underline underline-offset-2 hover:text-[#E5A91B] transition-colors"
+            >
+              MadCom
+            </a>
           </span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a href="#about" className="hover:text-white transition-colors">

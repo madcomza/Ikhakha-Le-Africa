@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Menu, X} from 'lucide-react';
 
 interface NavbarProps {
@@ -6,20 +6,56 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  {label: 'About', href: '#about'},
-  {label: 'Programmes', href: '#programmes'},
-  {label: 'Impact', href: '#impact'},
-  {label: 'Gallery', href: '#gallery'},
-  {label: 'Contact', href: '#contact'},
+  {label: 'About', href: '#about', id: 'about'},
+  {label: 'Programmes', href: '#programmes', id: 'programmes'},
+  {label: 'Impact', href: '#impact', id: 'impact'},
+  {label: 'Gallery', href: '#gallery', id: 'gallery'},
+  {label: 'Contact', href: '#contact', id: 'contact'},
 ];
 
 export function Navbar({onPartnerClick}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('');
 
-  const handleMobileNav = (href: string) => {
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const sectionIds = NAV_LINKS.map((link) => link.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      {
+        rootMargin: '-35% 0px -55% 0px',
+        threshold: 0,
+      },
+    );
+
+    for (const el of elements) {
+      observer.observe(el);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollToSection = (href: string) => {
     setMobileOpen(false);
-    const target = document.querySelector(href);
-    target?.scrollIntoView({behavior: 'smooth'});
+    const id = href.startsWith('#') ? href.slice(1) : href;
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({behavior: prefersReduced ? 'auto' : 'smooth', block: 'start'});
   };
 
   return (
@@ -28,6 +64,11 @@ export function Navbar({onPartnerClick}: NavbarProps) {
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#top"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection('#top');
+            setActiveSection('');
+          }}
           className="font-serif text-xl font-semibold tracking-tight text-[#1A1918] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B6E43]"
         >
           Ikhaka Le Africa
@@ -38,15 +79,27 @@ export function Navbar({onPartnerClick}: NavbarProps) {
           aria-label="Primary Navigation"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#524E48]"
         >
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:text-[#1A1918] hover:border-[#0B6E43] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B6E43]"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.href);
+                }}
+                aria-current={isActive ? 'location' : undefined}
+                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B6E43] ${
+                  isActive
+                    ? 'text-[#1A1918] border-[#0B6E43] font-semibold'
+                    : 'border-transparent hover:text-[#1A1918] hover:border-[#0B6E43]/60'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Single primary action + mobile toggle */}
@@ -75,19 +128,24 @@ export function Navbar({onPartnerClick}: NavbarProps) {
       {mobileOpen && (
         <div className="md:hidden bg-[#F8F7F4] border-b border-[#E2DDD3] px-6 py-4">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleMobileNav(item.href);
-                }}
-                className="py-3 text-base font-medium text-[#1A1918] border-b border-[#E2DDD3]/70 last:border-b-0"
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(item.href);
+                  }}
+                  className={`py-3 text-base font-medium border-b border-[#E2DDD3]/70 last:border-b-0 transition-colors ${
+                    isActive ? 'text-[#0B6E43] font-semibold' : 'text-[#1A1918]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
             <button
               type="button"
               onClick={() => {

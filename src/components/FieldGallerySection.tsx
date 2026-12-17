@@ -1,6 +1,7 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {ChevronLeft, ChevronRight, Maximize2, Pause, Play, X} from 'lucide-react';
 import {GALLERY_PHOTOS, type GalleryPhoto} from '../data/content';
+import {SectionReveal} from './SectionReveal';
 
 export function FieldGallerySection() {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
@@ -158,7 +159,8 @@ export function FieldGallerySection() {
       id="gallery"
       className="bg-[#EFECE5]/60 py-16 lg:py-24 border-b border-[#E2DDD3]"
     >
-      <div className="max-w-[1200px] mx-auto px-6">
+      <SectionReveal>
+        <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Header + Scroll Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-8 border-b border-[#E2DDD3]">
           <div>
@@ -254,6 +256,7 @@ export function FieldGallerySection() {
           </span>
         </div>
       </div>
+      </SectionReveal>
 
       {/* Full-View Lightbox Modal */}
       {activePhoto && activePhotoIndex !== null && (

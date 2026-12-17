@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {PROGRAMMES} from '../data/content';
+import {SectionReveal} from './SectionReveal';
 
 type ProgrammeFilter = 'all' | 'safety' | 'climate';
 
@@ -27,7 +28,7 @@ export function ProgrammesSection() {
 
   return (
     <section id="programmes" className="bg-white py-16 lg:py-24 border-b border-[#E2DDD3]">
-      <div className="max-w-[1200px] mx-auto px-6">
+      <SectionReveal className="max-w-[1200px] mx-auto px-6">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-8 border-b border-[#E2DDD3]">
           <div>
             <p className="text-xs font-semibold tracking-widest uppercase text-[#7D5830]">
@@ -146,7 +147,7 @@ export function ProgrammesSection() {
             </article>
           ))}
         </div>
-      </div>
+      </SectionReveal>
     </section>
   );
 }

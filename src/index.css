@@ -31,6 +31,12 @@
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
     color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 4rem;
   }
 
   @media (prefers-reduced-motion: reduce) {

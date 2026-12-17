@@ -1,9 +1,10 @@
 import {CHALLENGES, CORE_VALUES, FOUR_PILLARS, LAHABITAT_LOGO_PATH} from '../data/content';
+import {SectionReveal} from './SectionReveal';
 
 export function AboutSection() {
   return (
     <section id="about" className="bg-[#F8F7F4] py-16 lg:py-24 border-b border-[#E2DDD3]">
-      <div className="max-w-[1200px] mx-auto px-6">
+      <SectionReveal className="max-w-[1200px] mx-auto px-6">
         {/* Four Strategic Pillars */}
         <div className="mb-20">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-6 border-b border-[#E2DDD3]">
@@ -184,7 +185,7 @@ export function AboutSection() {
             </dl>
           </div>
         </div>
-      </div>
+      </SectionReveal>
     </section>
   );
 }

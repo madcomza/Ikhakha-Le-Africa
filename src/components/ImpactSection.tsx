@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {IMPACT_OBJECTIVES, type ImpactRow} from '../data/content';
+import {SectionReveal} from './SectionReveal';
 
 type ImpactCategory = 'All' | ImpactRow['category'];
 
@@ -15,7 +16,7 @@ export function ImpactSection() {
 
   return (
     <section id="impact" className="bg-[#F8F7F4] py-16 lg:py-24 border-b border-[#E2DDD3]">
-      <div className="max-w-[1200px] mx-auto px-6">
+      <SectionReveal className="max-w-[1200px] mx-auto px-6">
         <div className="pb-8 border-b border-[#E2DDD3]">
           <p className="text-xs font-semibold tracking-widest uppercase text-[#7D5830]">
             Our Impact &amp; Measurable Objectives
@@ -178,7 +179,7 @@ export function ImpactSection() {
             ))}
           </div>
         </div>
-      </div>
+      </SectionReveal>
     </section>
   );
 }
