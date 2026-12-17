@@ -161,7 +161,7 @@ export function FacebookFeedSection() {
           <div className="lg:col-span-7 bg-white border border-[#E2DDD3] p-5 sm:p-7 flex flex-col justify-between">
             <div
               ref={containerRef}
-              className="w-full flex flex-col items-center justify-center min-h-[560px] bg-[#F8F7F4] border border-[#E2DDD3] overflow-hidden"
+              className="w-full flex flex-col items-center justify-center min-h-[560px] overflow-hidden"
             >
               <iframe
                 key={`${activeTab}-${embedWidth}-${reloadNonce}`}
